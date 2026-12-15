@@ -6,8 +6,9 @@
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
 		<version>4.2.0</version>
-		<relativePath/> <!-- lookup parent from repository -->
+		<relativePath/>
 	</parent>
+
 	<groupId>com.bevilacqua</groupId>
 	<artifactId>open-gym-db</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
@@ -26,9 +27,11 @@
 		<tag/>
 		<url/>
 	</scm>
+
 	<properties>
 		<java.version>25</java.version>
 	</properties>
+
 	<dependencies>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
@@ -64,5 +67,4 @@
 			</plugin>
 		</plugins>
 	</build>
-
 </project>

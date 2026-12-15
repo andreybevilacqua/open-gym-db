@@ -6,6 +6,8 @@ media/gif/
 # Runtime data — users, passkeys, per-user state, session secret
 data/
 
+vcs.xml
+
 # Local config
 .env
 
