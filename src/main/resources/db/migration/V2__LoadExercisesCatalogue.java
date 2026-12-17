@@ -1,4 +1,4 @@
-package com.example.gym.db.migration;
+package db.migration;
 
 import com.bevilacqua.open_gym_db.OpenGymDbApplication;
 import com.fasterxml.jackson.databind.JsonNode;

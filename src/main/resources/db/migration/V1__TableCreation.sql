@@ -38,15 +38,6 @@ CREATE TABLE exercise_muscle_map (
     PRIMARY KEY (exercise_id, muscle)
 );
 
-CREATE TABLE exercise_translations (
-    exercise_id   INTEGER NOT NULL REFERENCES exercises(id) ON DELETE CASCADE,
-    locale        TEXT NOT NULL,
-    name          TEXT,
-    description   TEXT,
-    instructions  JSONB,
-    PRIMARY KEY (exercise_id, locale)
-);
-
 CREATE INDEX idx_exercises_body_part ON exercises(body_part);
 CREATE INDEX idx_exercises_equipment ON exercises(equipment);
 CREATE INDEX idx_exercises_target ON exercises(target);

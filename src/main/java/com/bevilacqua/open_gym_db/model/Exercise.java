@@ -8,7 +8,6 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
-import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
 
 import java.util.ArrayList;
@@ -43,9 +42,9 @@ public class Exercise {
     @Column(name = "description")
     private String description;
 
-    @OneToMany(mappedBy = "exercise", cascade = CascadeType.ALL, orphanRemoval = true)
-    @OrderBy("stepNumber ASC")
-    private List<ExerciseInstruction> instructions = new ArrayList<>();
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "instructions", columnDefinition = "jsonb", nullable = false)
+    private List<String> instructions = new ArrayList<>();
 
     @Column(name = "is_hold", nullable = false)
     private Boolean isHold = false;
@@ -85,9 +84,6 @@ public class Exercise {
 
     @OneToMany(mappedBy = "exercise", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ExerciseMuscleMap> muscleMap = new ArrayList<>();
-
-    @OneToMany(mappedBy = "exercise", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<ExerciseTranslation> translations = new ArrayList<>();
 
     public Integer getId() {
         return id;
@@ -145,12 +141,12 @@ public class Exercise {
         this.description = description;
     }
 
-    public List<ExerciseInstruction> getInstructions() {
+    public List<String> getInstructions() {
         return instructions;
     }
 
-    public void setInstructions(List<ExerciseInstruction> instructions) {
-        this.instructions = instructions;
+    public void setInstructions(List<String> instructions) {
+        this.instructions = instructions != null ? instructions : new ArrayList<>();
     }
 
     public Boolean getHold() {
@@ -159,14 +155,6 @@ public class Exercise {
 
     public void setHold(Boolean hold) {
         isHold = hold;
-    }
-
-    public Boolean getPerSide() {
-        return perSide;
-    }
-
-    public void setPerSide(Boolean perSide) {
-        this.perSide = perSide;
     }
 
     public Boolean getAssisted() {
@@ -247,13 +235,5 @@ public class Exercise {
 
     public void setMuscleMap(List<ExerciseMuscleMap> muscleMap) {
         this.muscleMap = muscleMap;
-    }
-
-    public List<ExerciseTranslation> getTranslations() {
-        return translations;
-    }
-
-    public void setTranslations(List<ExerciseTranslation> translations) {
-        this.translations = translations;
     }
 }
