@@ -8,6 +8,8 @@ data/
 
 vcs.xml
 
+target/*
+
 # Local config
 .env
 
