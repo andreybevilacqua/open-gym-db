@@ -1,6 +1,5 @@
-package com.opengym.catalog.entity;
+package com.bevilacqua.open_gym_db.model;
 
-import com.bevilacqua.open_gym_db.model.*;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

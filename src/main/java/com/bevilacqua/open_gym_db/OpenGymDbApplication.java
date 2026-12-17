@@ -9,5 +9,4 @@ public class OpenGymDbApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(OpenGymDbApplication.class, args);
 	}
-
 }

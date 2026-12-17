@@ -1,6 +1,5 @@
 package com.bevilacqua.open_gym_db.model;
 
-import com.opengym.catalog.entity.Exercise;
 import jakarta.persistence.*;
 
 import java.io.Serializable;

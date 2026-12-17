@@ -1,7 +1,8 @@
 package com.bevilacqua.open_gym_db.repo;
 
-import com.opengym.catalog.entity.Exercise;
 import java.util.List;
+
+import com.bevilacqua.open_gym_db.model.Exercise;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface ExerciseRepository extends JpaRepository<Exercise, Integer> {
